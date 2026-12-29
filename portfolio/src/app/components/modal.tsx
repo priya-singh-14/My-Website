@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { createContext, useContext, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import GlassOverlay from "./glass-overlay";
 
@@ -8,6 +8,44 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children?: React.ReactNode;
+}
+
+const ModalCloseContext = createContext<(() => void) | null>(null);
+const CAP_TOP_PADDING = "calc(0.5lh - 0.337em - 5.375px)";
+
+export function ModalCloseButton({
+  className = "",
+  capAligned = true,
+}: {
+  className?: string;
+  capAligned?: boolean;
+}) {
+  const onClose = useContext(ModalCloseContext);
+  if (!onClose) return null;
+  return (
+    <button
+      className={`shrink-0 text-primary hover:text-greyLight ${className}`}
+      style={capAligned ? { paddingTop: CAP_TOP_PADDING } : undefined}
+      onClick={onClose}
+      aria-label="Close"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        className="block w-6 h-6"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.25}
+          d="M6 18L18 6M6 6l12 12"
+        />
+      </svg>
+    </button>
+  );
 }
 
 let lockCount = 0;
@@ -79,19 +117,19 @@ export default function Modal(props: ModalProps) {
             <GlassOverlay />
           </motion.div>
           <motion.div
-            className="relative flex h-full w-full flex-col overflow-y-auto px-5 pt-5 pb-6 md:pb-[26px] font-manrope"
+            className="relative flex h-full w-full flex-col overflow-y-auto px-5 pt-11 pb-6 md:pb-[26px] font-manrope"
             onClick={(e) => e.stopPropagation()}
             {...contentFade}
           >
-            <div className="flex shrink-0 justify-end">
-              <button
-                className="text-li text-primary hover:text-greyLight"
-                onClick={props.onClose}
-              >
-                Close
-              </button>
-            </div>
-            {props.children}
+            <ModalCloseContext.Provider value={props.onClose}>
+              {/* Mobile: the X keeps its own row above the content, which the
+                  pt-11 above leaves room for. */}
+              <ModalCloseButton
+                capAligned={false}
+                className="absolute right-5 top-5 md:hidden"
+              />
+              {props.children}
+            </ModalCloseContext.Provider>
           </motion.div>
         </motion.div>
       )}

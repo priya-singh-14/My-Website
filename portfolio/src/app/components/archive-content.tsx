@@ -7,6 +7,7 @@ import StackedList, { StackedListSkeleton } from "./archive-grid/stacked-list";
 import type { GridItem } from "./archive-grid/data";
 import { fetchArenaChannelItems } from "./archive-grid/arena";
 import { useNarrowViewport } from "./archive-grid/use-narrow-viewport";
+import { ModalCloseButton } from "./modal";
 
 type Status =
   | { state: "loading" }
@@ -39,12 +40,13 @@ export default function ArchiveContent() {
     // the grid is pinned to the modal's height and pans inside itself.
     <div
       className={
-        narrow ? "mt-10 flex flex-col" : "mt-10 flex min-h-0 flex-1 flex-col md:mt-2"
+        narrow ? "relative mt-10 flex flex-col" : "relative mt-10 flex min-h-0 flex-1 flex-col md:mt-2"
       }
     >
-      <p className="mb-6 shrink-0 text-[14px] font-light leading-[1.5] text-primary/90 md:text-p2">
+      <ModalCloseButton className="absolute right-0 top-0 hidden text-[14px] leading-[1.5] md:block md:text-p2" />
+      <p className="mb-6 shrink-0 md:pr-10 text-[14px] font-light leading-[1.5] text-primary/90 md:text-p2">
         I spend a lot of time tinkering around. Here&apos;s what I&apos;ve been up to
-        lately. {narrow ? "[scroll to browse]" : "[drag to browse]"}
+        lately. {narrow ? "[scroll to browse]" : "[scroll to browse]"}
       </p>
       {/* No negative inset: the grid stays inside the modal's px-5 so its
           cells line up with the landing page's content margins rather than
