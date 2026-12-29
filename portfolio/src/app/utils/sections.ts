@@ -244,12 +244,6 @@ export const ascentSections: AllSectionTypes[] = [
     ],
   },
   {
-    type: "demo",
-    demo: "/klaviyo-assets/demo2.mp4",
-    caption:
-      "Some of this work is proprietary! Please reach out for details, as well as information about other component projects.",
-  },
-  {
     type: "ai",
     heading: "AI Iteration",
     parts: [
@@ -269,6 +263,12 @@ export const ascentSections: AllSectionTypes[] = [
         ],
       },
     ],
+  },
+  {
+    type: "demo",
+    demo: "/klaviyo-assets/demo2.mp4",
+    caption:
+      "Some of this work is proprietary! Please reach out for details, as well as information about other component projects.",
   },
   {
     type: "outcomes",
@@ -291,7 +291,7 @@ export const c4cSections: AllSectionTypes[] = [
     title: "Code4Community",
     description:
       "Code4Community (C4C) is a student-run organization at Northeastern that builds and maintains software for nonprofits at no cost.",
-    mockups: "/ssf-assets/cover.png",
+    mockups: "/ssf-assets/cover2.png",
   },
   {
     type: "meta",
